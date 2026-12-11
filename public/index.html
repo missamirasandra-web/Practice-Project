@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiraDesign Studio | Creative Design</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #24183f;
+            line-height: 1.6;
+        }
+
+        :root {
+            --purple: #6636c5;
+            --dark-purple: #32185d;
+            --light-purple: #f3edff;
+            --lavender: #e5d8ff;
+            --white: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: white;
+            box-shadow: 0 2px 12px #ddd5ee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--purple);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 40px !important;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-align: center;
+            color: var(--dark-purple);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #35284d;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--purple);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 23px;
+            border-radius: 25px;
+            background: var(--purple);
+            color: white;
+            text-decoration: none;
+            border: 2px solid var(--purple);
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: var(--dark-purple);
+            border-color: var(--dark-purple);
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--purple);
+        }
+
+        .button-outline:hover {
+            color: white;
+        }
+
+        /* Home */
+        .hero {
+            min-height: 480px;
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(120deg, #f5f0ff, #e3d5ff);
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .tag {
+            color: var(--purple);
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            max-width: 490px;
+            margin-bottom: 25px;
+            color: #655a77;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-art {
+            flex: 1;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .design-card {
+            width: 190px;
+            height: 255px;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px #5c438b44;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .design-card h2 {
+            font-size: 30px;
+            line-height: 1.1;
+        }
+
+        .design-card p {
+            color: white;
+            font-size: 12px;
+        }
+
+        .card-one {
+            background: linear-gradient(150deg, #8d60ed, #45218a);
+            transform: rotate(-10deg) translateX(20px);
+        }
+
+        .card-two {
+            background: linear-gradient(150deg, #f7b7d0, #a33e86);
+            transform: rotate(8deg) translateX(-15px);
+        }
+
+        .card-three {
+            background: linear-gradient(150deg, #35204f, #6b42b2);
+            position: absolute;
+            width: 140px;
+            height: 190px;
+            right: 0;
+            bottom: 0;
+            transform: rotate(8deg);
+        }
+
+        /* General sections */
+        section {
+            padding: 70px 8%;
+            scroll-margin-top: 75px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin: 5px 0;
+        }
+
+        .section-heading p {
+            color: #756a86;
+        }
+
+        /* Services */
+        .services {
+            background: #fbfaff;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            padding: 28px 22px;
+            background: white;
+            border: 1px solid #eee6ff;
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px #5b2ca51a;
+        }
+
+        .service-icon {
+            margin: auto auto 15px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--light-purple);
+            color: var(--purple);
+            font-size: 27px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #756a86;
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .poster {
+            min-height: 280px;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .poster:hover {
+            transform: scale(1.025);
+        }
+
+        .poster small {
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .poster h3 {
+            font-size: 34px;
+            line-height: 1.1;
+        }
+
+        .poster p {
+            font-size: 13px;
+        }
+
+        .poster a {
+            width: fit-content;
+            margin-top: 15px;
+            padding: 7px 15px;
+            background: white;
+            color: #38205d;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .poster-coffee {
+            background: linear-gradient(145deg, #4a251b, #bc7443);
+        }
+
+        .poster-fashion {
+            background: linear-gradient(145deg, #f5a9ca, #b83f82);
+        }
+
+        .poster-sale {
+            background: linear-gradient(145deg, #5132b6, #9a7af3);
+        }
+
+        .poster-food {
+            background: linear-gradient(145deg, #182e25, #58936b);
+        }
+
+        .poster-travel {
+            background: linear-gradient(145deg, #147e9d, #72cbd2);
+        }
+
+        .poster-beauty {
+            background: linear-gradient(145deg, #e9a5b5, #a44c7c);
+        }
+
+        /* About */
+        .about {
+            background: var(--light-purple);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .about-art {
+            min-height: 280px;
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #d7c2ff, #a47be7);
+            color: var(--dark-purple);
+        }
+
+        .about-art h3 {
+            font-size: 40px;
+            line-height: 1.2;
+        }
+
+        .about-text h2 {
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #655a77;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .values h4 {
+            color: var(--purple);
+        }
+
+        .values p {
+            font-size: 13px;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            padding: 40px 25px;
+            background: #f6f1ff;
+            border-radius: 20px;
+        }
+
+        .contact-box p {
+            margin: 15px 0 25px;
+            color: #655a77;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            background: var(--dark-purple);
+            color: white;
+        }
+
+        footer .logo {
+            color: white;
+            justify-content: center;
+        }
+
+        footer p {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #d8c8f5;
+        }
+
+        /* Mobile */
+        @media (max-width: 800px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav .button {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-art {
+                width: 100%;
+                min-height: 300px;
+            }
+
+            .service-grid,
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            section {
+                padding: 50px 6%;
+            }
+
+            .service-grid,
+            .portfolio-grid,
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .design-card {
+                width: 145px;
+                height: 220px;
+            }
+
+            .design-card h2 {
+                font-size: 24px;
+            }
+
+            .card-three {
+                width: 105px;
+                height: 150px;
+            }
+
+            .section-heading h2,
+            .about-text h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home" class="logo" style="text-decoration:none;">
+            <span class="logo-icon">🎨</span>
+            <div>
+                MiraDesign
+                <span>STUDIO</span>
+            </div>
+        </a>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="button">Get a Quote</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="tag">✨ Creative Design Studio</span>
+
+            <h1>
+                Your Vision,<br>
+                <span>Our Creative Design.</span>
+            </h1>
+
+            <p>
+                MiraDesign Studio creates attractive promotional posters,
+                graphic designs, and branding materials to help your
+                business stand out.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#portfolio" class="button">View Our Work</a>
+                <a href="#services" class="button button-outline">
+                    Our Services
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="design-card card-one">
+                <small>SPECIAL OFFER</small>
+                <h2>BIG SALE!</h2>
+                <p>Creative designs for your business.</p>
+            </div>
+
+            <div class="design-card card-two">
+                <small>NEW COLLECTION</small>
+                <h2>STYLE YOUR BRAND</h2>
+                <p>Make your ideas stand out.</p>
+            </div>
+
+            <div class="design-card card-three">
+                <small>DESIGN</small>
+                <h2>CREATE YOUR IDEA</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-heading">
+            <span class="tag">🚀 Our Services</span>
+            <h2>What We Offer</h2>
+            <p>Creative and affordable designs for your needs.</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">▣</div>
+                <h3>Promotional Posters</h3>
+                <p>Eye-catching posters for products, events, and promotions.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✎</div>
+                <h3>Graphic Design</h3>
+                <p>Creative graphics for social media and advertising.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✦</div>
+                <h3>Logo and Branding</h3>
+                <p>Unique visual identities for businesses and organizations.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▤</div>
+                <h3>Social Media Design</h3>
+                <p>Beautiful posts and banners for your online pages.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▧</div>
+                <h3>Flyers and Brochures</h3>
+                <p>Informative layouts for events, products, and services.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✧</div>
+                <h3>Custom Designs</h3>
+                <p>Personalized designs based on your ideas and preferences.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="section-heading">
+            <span class="tag">💼 Our Portfolio</span>
+            <h2>Our Latest Creations</h2>
+            <p>Sample promotional designs made with creativity.</p>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="poster poster-coffee">
+                <small>FRESH COFFEE</small>
+                <h3>Better<br>Days Start Here.</h3>
+                <p>Your daily cup of happiness.</p>
+                <a href="#contact">Create Yours</a>
+            </div>
+
+            <div class="poster poster-fashion">
+                <small>FASHION SALE</small>
+                <h3>New Style.<br>New You.</h3>
+                <p>Find your perfect look.</p>
+                <a href="#contact">Create Yours</a>
+            </div>
+
+            <div class="poster poster-sale">
+                <small>LIMITED OFFER</small>
+                <h3>BIG<br>SALE!</h3>
+                <p>Great deals for everyone.</p>
+                <a href="#contact">Create Yours</a>
+            </div>
+
+            <div class="poster poster-food">
+                <small>DELICIOUS FOOD</small>
+                <h3>Good Food.<br>Good Mood.</h3>
+                <p>Fresh and tasty every day.</p>
+                <a href="#contact">Create Yours</a>
+            </div>
+
+            <div class="poster poster-travel">
+                <small>TRAVEL MORE</small>
+                <h3>Explore<br>The World.</h3>
+                <p>Your next adventure starts here.</p>
+                <a href="#contact">Create Yours</a>
+            </div>
+
+            <div class="poster poster-beauty">
+                <small>BEAUTY COLLECTION</small>
+                <h3>Glow<br>Every Day.</h3>
+                <p>Feel beautiful and confident.</p>
+                <a href="#contact">Create Yours</a>
+            </div>
+        </div>
+    </section>
+            
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-art">
+                <span class="tag">Think. Create. Inspire.</span>
+                <h3>Every Idea Deserves a Beautiful Design.</h3>
+                <p>MiraDesign Studio</p>
+            </div>
+
+            <div class="about-text">
+               <span class="tag">💡 About Us</span>
+                <h2>We Turn Ideas Into Designs</h2>
+
+                <p style="font-size: 22px;">
+                    MiraDesign Studio is a creative design company focused on
+                    creating attractive, meaningful, and affordable visual
+                    designs for individuals and businesses.
+                </p>
+
+                <p style="font-size: 22px;">
+                    Our goal is to help clients communicate their ideas
+                    through promotional posters, graphic designs, and
+                    branding materials.
+                </p>
+
+                <div class="values">
+                    <div>
+                        <h2>Our Vision</h2>
+                        <p style="font-size: 22px;"> To become a trusted design studio known for
+                            creative and meaningful designs.</p> 
+
+                    </div>
+
+                    <div>
+                        <h2>Our Mission</h2>
+                        <p style="font-size: 22px;">To provide quality, creative, and affordable
+                            design services to every client.</p>
+
+                    </div>
+
+                    <div>
+                        <h2>Our Motto</h2>
+                        <p style="font-size: 22px;">Your Vision, Our Creative Design.</p>
+                    </div>
+
+                    <div>
+                        <h2>Our Values</h2>
+                        <p style="font-size: 22px;">Creativity, quality, and customer satisfaction.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-box">
+            <span class="tag">📬 Let's Work Together</span>
+            <h2>Have a Design in Mind?</h2>
+
+            <p>
+                Let us help bring your ideas to life.
+                Contact MiraDesign Studio for your next project.
+            </p>
+
+            <a href="mailto:your-email@example.com" class="button">
+                Contact Us
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">
+            <span class="logo-icon">🎨</span>
+            <div>
+                MiraDesign
+                <span>STUDIO</span>
+            </div>
+        </div>
+
+        <p>Your Vision, Our Creative Design.</p>
+        <p>&copy; 2026 MiraDesign Studio. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
